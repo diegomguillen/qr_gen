@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="KeyPass QR" />
   
-  <!-- Manifest & Apple Icon Links for Native PWA Installation -->
+  <!-- Manifest & Apple Icon Links -->
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="public/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="public/icon-192.png" />
@@ -130,6 +130,26 @@
       -webkit-text-fill-color: transparent;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-install-header {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--primary);
+      color: var(--primary-bright);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      display: none; /* Visible via JS when beforeinstallprompt fires */
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
     .btn-icon {
       background: transparent;
       border: 1px solid var(--border-color);
@@ -171,7 +191,6 @@
       justify-content: space-between;
     }
 
-    /* Favorite Status Bar */
     .card-status-bar {
       height: 36px;
       display: flex;
@@ -236,7 +255,6 @@
       overflow: hidden;
     }
 
-    /* Nav Arrows */
     .nav-arrow {
       position: absolute;
       top: 50%;
@@ -266,7 +284,6 @@
     .nav-arrow-left { left: 8px; }
     .nav-arrow-right { right: 8px; }
 
-    /* QR Slider Track */
     .qr-slider-track {
       width: 100%;
       height: 100%;
@@ -275,7 +292,6 @@
       will-change: transform;
     }
 
-    /* Individual Slide Card */
     .qr-slide {
       min-width: 100%;
       height: 100%;
@@ -285,7 +301,6 @@
       padding: 12px 24px;
     }
 
-    /* High Contrast QR Container Box */
     .qr-box {
       width: 100%;
       max-width: 340px;
@@ -308,7 +323,6 @@
       display: block;
     }
 
-    /* High Contrast Mode */
     .app-container.max-bright .qr-box {
       background: #ffffff;
       box-shadow: 0 0 50px rgba(255, 255, 255, 0.95), 0 0 0 12px #ffffff;
@@ -318,7 +332,6 @@
       background-color: #000000;
     }
 
-    /* Carousel Info & Dots Footer */
     .carousel-footer {
       display: flex;
       flex-direction: column;
@@ -417,7 +430,6 @@
       margin-bottom: 16px;
     }
 
-    /* Add Code Card */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -500,7 +512,6 @@
       opacity: 0.9;
     }
 
-    /* List Section */
     .list-section {
       display: flex;
       flex-direction: column;
@@ -521,7 +532,6 @@
       gap: 10px;
     }
 
-    /* Individual Hex Item Card */
     .hex-item {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -670,20 +680,32 @@
         <span class="brand-title">KeyPass QR</span>
       </div>
 
-      <!-- Botón Modo Brillo / Contraste Puerta -->
-      <button class="btn-icon" id="btnBrightness" title="Brillo Máximo / Contraste Puerta">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <!-- Botón de instalación PWA directo -->
+        <button class="btn-install-header" id="btnInstallPwa">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Instalar</span>
+        </button>
+
+        <!-- Botón Modo Brillo / Contraste Puerta -->
+        <button class="btn-icon" id="btnBrightness" title="Brillo Máximo / Contraste Puerta">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <!-- VIEW 1: MAIN QR CAROUSEL VIEW -->
@@ -803,7 +825,6 @@
 
   <!-- EMBEDDED ZERO-DEPENDENCY QR ENCODER SCRIPT -->
   <script>
-    /* Compact Standalone QR Code Encoder Matrix Generator in Vanilla JS */
     (function(window) {
       function SimpleQREncode(text) {
         var typeNumber = 4;
@@ -905,7 +926,7 @@
     })(window);
   </script>
 
-  <!-- LÓGICA PRINCIPAL DE LA APLICACIÓN -->
+  <!-- LÓGICA PRINCIPAL DE LA APLICACIÓN Y PWA INSTALLATION HANDLER -->
   <script>
     const DEFAULT_CODES = [
       { id: 'code_1', name: 'Puerta Principal', hex: 'E8000044', isFavorite: true },
@@ -915,6 +936,7 @@
 
     const MAX_CODES = 20;
     const STORAGE_KEY = 'keypass_qr_codes_v1';
+    let deferredPrompt = null;
 
     class KeyPassApp {
       constructor() {
@@ -940,6 +962,7 @@
         this.btnPrev = document.getElementById('btnPrev');
         this.btnNext = document.getElementById('btnNext');
         this.btnBrightness = document.getElementById('btnBrightness');
+        this.btnInstallPwa = document.getElementById('btnInstallPwa');
         
         this.formAddCode = document.getElementById('formAddCode');
         this.inputHex = document.getElementById('inputHex');
@@ -958,7 +981,7 @@
         this.setupInitialIndex();
         this.bindEvents();
         this.renderAll();
-        this.registerSW();
+        this.setupPwaInstall();
       }
 
       loadStorage() {
@@ -1001,6 +1024,18 @@
           }
         });
 
+        this.btnInstallPwa.addEventListener('click', () => {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choiceResult) => {
+              if (choiceResult.outcome === 'accepted') {
+                this.btnInstallPwa.style.display = 'none';
+              }
+              deferredPrompt = null;
+            });
+          }
+        });
+
         this.qrStage.addEventListener('touchstart', (e) => this.onTouchStart(e), { passive: true });
         this.qrStage.addEventListener('touchmove', (e) => this.onTouchMove(e), { passive: true });
         this.qrStage.addEventListener('touchend', (e) => this.onTouchEnd(e));
@@ -1023,6 +1058,23 @@
         this.formAddCode.addEventListener('submit', (e) => {
           e.preventDefault();
           this.handleAddCode();
+        });
+      }
+
+      setupPwaInstall() {
+        if (window.location.protocol !== 'file:' && 'serviceWorker' in navigator) {
+          navigator.serviceWorker.register('sw.js').catch(() => {});
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          this.btnInstallPwa.style.display = 'inline-flex';
+        });
+
+        window.addEventListener('appinstalled', () => {
+          this.btnInstallPwa.style.display = 'none';
+          deferredPrompt = null;
         });
       }
 
@@ -1293,12 +1345,6 @@
 
       escapeHtml(str) {
         return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      }
-
-      registerSW() {
-        if (window.location.protocol !== 'file:' && 'serviceWorker' in navigator) {
-          navigator.serviceWorker.register('sw.js').catch(() => {});
-        }
       }
     }
 
