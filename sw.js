@@ -1,8 +1,11 @@
-const CACHE_NAME = 'keypass-qr-v1';
+const CACHE_NAME = 'keypass-qr-v2';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './public/icon-192.png',
+  './public/icon-512.png',
+  './public/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {
