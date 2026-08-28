@@ -9,10 +9,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="KeyPass QR" />
   
-  <!-- Manifest & Apple Icon Links -->
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="public/apple-touch-icon.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="public/icon-192.png" />
+  <!-- Manifest & Favicon / Desktop & Mobile Icon Links -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="shortcut icon" href="./public/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./public/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./public/icon-512.png" />
+  <link rel="apple-touch-icon" href="./public/apple-touch-icon.png" />
 
   <title>KeyPass QR - Apertura de Puerta</title>
 
@@ -144,7 +146,7 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 8px;
-      display: none; /* Visible via JS when beforeinstallprompt fires */
+      display: none;
       align-items: center;
       gap: 4px;
       cursor: pointer;
